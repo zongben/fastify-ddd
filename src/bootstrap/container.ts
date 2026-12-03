@@ -1,5 +1,5 @@
 import { JWT } from "@fastify/jwt";
-import { makeDrizzle } from "../database/drizzle.js";
+import { makeDrizzle } from "../db/client.js";
 import { asFunction, asValue } from "awilix";
 import { makeCryptService } from "../services/crypt.service.js";
 import { makeJwtService } from "../services/jwt.service.js";

@@ -1,6 +1,6 @@
 import { makeUser, User } from "../domain/user.domain.js";
-import { DbClient } from "../../../database/drizzle.js";
-import { usersTable } from "../../../database/schema.js";
+import { DbClient } from "../../../db/client.js";
+import { users } from "../../../db/schema.js";
 import { eq } from "drizzle-orm";
 
 export interface IUserRepository {
@@ -13,7 +13,7 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
 
   return {
     createUser: async (user: User) => {
-      await db.insert(usersTable).values({
+      await db.insert(users).values({
         id: user.id,
         account: user.account,
         password: user.hashedPwd,
@@ -22,9 +22,11 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
       return user;
     },
     findUser: async (account) => {
-      const user = await db.query.usersTable.findFirst({
-        where: eq(usersTable.account, account),
-      });
+      const user = await db
+        .select()
+        .from(users)
+        .where(eq(users.account, account))
+        .get();
 
       if (!user) return null;
 
