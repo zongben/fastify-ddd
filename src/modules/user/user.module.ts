@@ -3,7 +3,7 @@ import { makeUserRepository } from "./infra/user.repository.js";
 import { makeLoginHandler } from "./application/login.handler.js";
 import { makeRegisterHandler } from "./application/register.handler.js";
 import { FastifyInstance } from "fastify";
-import { userController } from "./user.controller.js";
+import { makeUserController } from "./user.controller.js";
 
 export const userModule = async (fastify: FastifyInstance) => {
   fastify.diContainer.register({
@@ -11,5 +11,12 @@ export const userModule = async (fastify: FastifyInstance) => {
     loginHandler: asFunction(makeLoginHandler).singleton(),
     registerHandler: asFunction(makeRegisterHandler).singleton(),
   });
-  await fastify.register(userController, { prefix: "/user" });
+
+  await fastify.register(
+    makeUserController({
+      registerHandler: fastify.diContainer.resolve("registerHandler"),
+      loginHandler: fastify.diContainer.resolve("loginHandler"),
+    }),
+    { prefix: "/user" },
+  );
 };

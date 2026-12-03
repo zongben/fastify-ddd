@@ -7,46 +7,52 @@ import { errResponse } from "./contract/err.responses.js";
 import { LoginSchema } from "./contract/login.js";
 import { RegisterSchema } from "./contract/register.js";
 
-export const userController = async (fastify: FastifyTypeBox) => {
-  fastify.post("/register", { schema: RegisterSchema }, async (req, reply) => {
-    const { account, password, username } = req.body;
+export const makeUserController = (deps: {
+  registerHandler: RegisterHandler;
+  loginHandler: LoginHandler;
+}) => {
+  const { registerHandler, loginHandler } = deps;
 
-    const handler =
-      fastify.diContainer.resolve<RegisterHandler>("registerHandler");
+  return async (fastify: FastifyTypeBox) => {
+    fastify.post(
+      "/register",
+      { schema: RegisterSchema },
+      async (req, reply) => {
+        const { account, password, username } = req.body;
 
-    const result = await handler({
-      account,
-      password,
-      username,
-    });
-
-    matchResult(result, {
-      ok: (v) => {
-        const { id, account } = v;
-        return OkResponse(reply, {
-          id,
+        const result = await registerHandler({
           account,
+          password,
+          username,
+        });
+
+        matchResult(result, {
+          ok: (v) => {
+            const { id, account } = v;
+            return OkResponse(reply, {
+              id,
+              account,
+            });
+          },
+          err: errResponse(reply),
         });
       },
-      err: errResponse(reply),
-    });
-  });
-  fastify.post("/login", { schema: LoginSchema }, async (req, reply) => {
-    const { account, password } = req.body;
+    );
+    fastify.post("/login", { schema: LoginSchema }, async (req, reply) => {
+      const { account, password } = req.body;
 
-    const handler = fastify.diContainer.resolve<LoginHandler>("loginHandler");
-
-    const result = await handler({
-      account,
-      password,
+      const result = await loginHandler({
+        account,
+        password,
+      });
+      matchResult(result, {
+        ok: (v) => {
+          return OkResponse(reply, {
+            token: v.token,
+          });
+        },
+        err: errResponse(reply),
+      });
     });
-    matchResult(result, {
-      ok: (v) => {
-        return OkResponse(reply, {
-          token: v.token,
-        });
-      },
-      err: errResponse(reply),
-    });
-  });
+  };
 };
