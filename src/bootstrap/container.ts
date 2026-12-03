@@ -5,7 +5,7 @@ import { makeCryptService } from "../services/crypt.service.js";
 import { makeJwtService } from "../services/jwt.service.js";
 import { FastifyInstance } from "fastify";
 
-export const registerGlobalDeps =
+export const globalDeps =
   (deps: { url: string; jwt: JWT }) => async (fastify: FastifyInstance) => {
     const { url, jwt } = deps;
 

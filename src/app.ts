@@ -11,7 +11,7 @@ import { replyHttpPlugin } from "./shared/reply.plugin.js";
 import { Env } from "./config/env.js";
 import { Err } from "./shared/responses.js";
 import { fastifyAwilixPlugin } from "@fastify/awilix";
-import { registerGlobalDeps } from "./bootstrap/container.js";
+import { globalDeps } from "./bootstrap/container.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -75,11 +75,13 @@ export const startServer = async () => {
   await fastify.register(replyHttpPlugin);
 
   await fastify.register(
-    registerGlobalDeps({
+    globalDeps({
       url: env.DATABASE_URL,
       jwt: fastify.jwt,
     }),
   );
+
+  await fastify.register(registerApiRoutes, { prefix: "/api" });
 
   fastify.setErrorHandler((err: FastifyError, _, reply) => {
     const statusCode = err.statusCode ?? 500;
@@ -104,8 +106,6 @@ export const startServer = async () => {
       message: "Not Found",
     } satisfies Err);
   });
-
-  await fastify.register(registerApiRoutes, { prefix: "/api" });
 
   fastify.listen({ port: 3000 }, (_, addr) => {
     fastify.log.info(`server listening on ${addr}`);
