@@ -4,7 +4,7 @@ import { ERROR_CODES } from "../../../../error.code.js";
 import { User, makeUser } from "../../../../../domain/user.domain.js";
 import { IUserRepository } from "../../../../persistences.js";
 import { IJwtokenService, ICryptService } from "../../../../ports.js";
-import { makeLoginHandler, LoginCommand } from "../login.handler.js";
+import { makeLoginHandler, LoginCommand } from "../../login.handler.js";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtokenService;
