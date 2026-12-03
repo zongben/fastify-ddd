@@ -1,8 +1,8 @@
 import { err, ok } from "../../../shared/result.js";
-import { ERROR_CODES } from "./error.code.js";
 import { IJwtService } from "../../../services/jwt.service.js";
 import { ICryptService } from "../../../services/crypt.service.js";
-import { IAuthRepository } from "../ports/auth.port.js";
+import { ERROR_CODES } from "./error.code.js";
+import { IUserRepository } from "../infra/user.repository.js";
 
 export type LoginCommand = {
   account: string;
@@ -12,14 +12,14 @@ export type LoginCommand = {
 export const makeLoginHandler = (deps: {
   jwtService: IJwtService;
   cryptService: ICryptService;
-  authRepository: IAuthRepository;
+  userRepository: IUserRepository;
 }) => {
-  const { authRepository, jwtService, cryptService } = deps;
+  const { userRepository, jwtService, cryptService } = deps;
 
   return async (command: LoginCommand) => {
     const { account, password } = command;
 
-    const user = await authRepository.getUserCredential(account);
+    const user = await userRepository.findUser(account);
     if (
       user == null ||
       !(await cryptService.compare(password, user.hashedPwd))
@@ -35,3 +35,5 @@ export const makeLoginHandler = (deps: {
     return ok({ token });
   };
 };
+
+export type LoginHandler = ReturnType<typeof makeLoginHandler>;

@@ -1,7 +1,7 @@
 import Type from "typebox";
-import { makeErrSchema, makeOkSchema } from "../../../../shared/responses.js";
 import { UserSchema } from "./index.js";
-import { ERROR_CODES } from "../../application/error.code.js";
+import { ERROR_CODES } from "../application/error.code.js";
+import { makeErrSchema, makeOkSchema } from "../../../shared/schema.js";
 
 const body = Type.Object({
   account: Type.String({

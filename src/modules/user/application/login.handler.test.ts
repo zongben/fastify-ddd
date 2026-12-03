@@ -5,24 +5,24 @@ import { User, makeUser } from "../../user/domain/user.domain.js";
 import { makeLoginHandler, LoginCommand } from "./login.handler.js";
 import { IJwtService } from "../../../services/jwt.service.js";
 import { ICryptService } from "../../../services/crypt.service.js";
-import { IAuthRepository } from "../ports/auth.port.js";
+import { IUserRepository } from "../infra/user.repository.js";
 
-let mockAuthRepository: IAuthRepository;
+let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;
 let mockCryptService: ICryptService;
 
 describe("LoginHandler", () => {
   beforeEach(() => {
-    mockAuthRepository = {} as IAuthRepository;
+    mockUserRepository = {} as IUserRepository;
     mockJwtokenService = {} as IJwtService;
     mockCryptService = {} as ICryptService;
   });
 
   test("When user not found", async () => {
-    mockAuthRepository.getUserCredential = vi.fn().mockResolvedValue(null);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue(null);
 
     const handler = makeLoginHandler({
-      authRepository: mockAuthRepository,
+      userRepository: mockUserRepository,
       jwtService: mockJwtokenService,
       cryptService: mockCryptService,
     });
@@ -41,13 +41,11 @@ describe("LoginHandler", () => {
   });
 
   test("When password is wrong", async () => {
-    mockAuthRepository.getUserCredential = vi
-      .fn()
-      .mockResolvedValue({} as User);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue({} as User);
     mockCryptService.compare = vi.fn().mockResolvedValue(false);
 
     const handler = makeLoginHandler({
-      authRepository: mockAuthRepository,
+      userRepository: mockUserRepository,
       jwtService: mockJwtokenService,
       cryptService: mockCryptService,
     });
@@ -72,12 +70,12 @@ describe("LoginHandler", () => {
       hashedPwd: "",
       username: "",
     });
-    mockAuthRepository.getUserCredential = vi.fn().mockResolvedValue(mockUser);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue(mockUser);
     mockJwtokenService.sign = vi.fn(() => "token");
     mockCryptService.compare = vi.fn().mockResolvedValue(true);
 
     const handler = makeLoginHandler({
-      authRepository: mockAuthRepository,
+      userRepository: mockUserRepository,
       jwtService: mockJwtokenService,
       cryptService: mockCryptService,
     });

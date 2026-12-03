@@ -15,6 +15,9 @@ declare module "fastify" {
     Gone(err: Err): FastifyReply;
     Locked(err: Err): FastifyReply;
   }
+  interface FastifyContextConfig {
+    auth?: "jwt" | "anonymous";
+  }
 }
 
 export const replyHttpPlugin = fp((instance: FastifyInstance) => {

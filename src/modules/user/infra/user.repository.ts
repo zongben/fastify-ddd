@@ -1,8 +1,12 @@
-import { IUserRepository } from "../ports/user.port.js";
 import { makeUser, User } from "../domain/user.domain.js";
 import { DbClient } from "../../../database/drizzle.js";
 import { usersTable } from "../../../database/schema.js";
 import { eq } from "drizzle-orm";
+
+export interface IUserRepository {
+  createUser(user: User): Promise<User>;
+  findUser(account: string): Promise<User | null>;
+}
 
 export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
   const { db } = deps;
@@ -17,7 +21,7 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
       });
       return user;
     },
-    getUserByAccount: async (account: string) => {
+    findUser: async (account) => {
       const user = await db.query.usersTable.findFirst({
         where: eq(usersTable.account, account),
       });

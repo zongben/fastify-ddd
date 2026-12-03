@@ -16,7 +16,7 @@ describe("RegisterHandler", () => {
   });
 
   test("When user is exists", async () => {
-    mockUserRepository.getUserByAccount = vi.fn().mockResolvedValue({} as User);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue({} as User);
 
     const handler = makeRegisterHandler({
       userRepository: mockUserRepository,
@@ -37,7 +37,7 @@ describe("RegisterHandler", () => {
   });
 
   test("Success", async () => {
-    mockUserRepository.getUserByAccount = vi.fn().mockResolvedValue(null);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue(null);
     mockUserRepository.createUser = vi.fn();
     mockCryptService.hash = vi.fn().mockResolvedValue("hashedPwd");
 

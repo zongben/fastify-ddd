@@ -1,7 +1,7 @@
 import Type from "typebox";
-import { AuthSchema } from "./index.js";
-import { ERROR_CODES } from "../../application/error.code.js";
-import { makeErrSchema, makeOkSchema } from "../../../../shared/responses.js";
+import { ERROR_CODES } from "../application/error.code.js";
+import { UserSchema } from "./index.js";
+import { makeErrSchema, makeOkSchema } from "../../../shared/schema.js";
 
 const body = Type.Object({
   account: Type.String({
@@ -17,7 +17,7 @@ const reply = Type.Object({
 });
 
 export const LoginSchema = {
-  ...AuthSchema,
+  ...UserSchema,
   description: "Login",
   body,
   response: {

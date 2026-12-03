@@ -1,3 +1,0 @@
-export enum ERROR_CODES {
-  LOGIN_FAILED = "LOGIN_FAILED",
-}

@@ -1,17 +1,15 @@
 import { makeUser } from "../../user/domain/user.domain.js";
 import { err, ok } from "../../../shared/result.js";
 import { uuid } from "../../../shared/utils.js";
-import { IUserRepository } from "../../user/ports/user.port.js";
 import { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
+import { IUserRepository } from "../infra/user.repository.js";
 
 export type RegisterCommand = {
   account: string;
   password: string;
   username: string;
 };
-
-export type RegisterError = ERROR_CODES.ACCOUNT_IS_USED;
 
 export const makeRegisterHandler = (deps: {
   userRepository: IUserRepository;
@@ -20,7 +18,7 @@ export const makeRegisterHandler = (deps: {
   const { userRepository, cryptService } = deps;
 
   return async (command: RegisterCommand) => {
-    const isUserExists = await userRepository.getUserByAccount(command.account);
+    const isUserExists = await userRepository.findUser(command.account);
 
     if (isUserExists) {
       return err(ERROR_CODES.ACCOUNT_IS_USED);
@@ -37,3 +35,5 @@ export const makeRegisterHandler = (deps: {
     return ok(user);
   };
 };
+
+export type RegisterHandler = ReturnType<typeof makeRegisterHandler>;

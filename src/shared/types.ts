@@ -1,6 +1,4 @@
-import {
-  type TypeBoxTypeProvider,
-} from "@fastify/type-provider-typebox";
+import { type TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type {
   ContextConfigDefault,
   FastifyBaseLogger,
@@ -22,14 +20,13 @@ export type FastifyTypeBox = FastifyInstance<
   TypeBoxTypeProvider
 >;
 
-export type FastifyRequestTypeBox<T extends FastifySchema> =
-  FastifyRequest<
-    RouteGenericInterface,
-    RawServerDefault,
-    RawRequestDefaultExpression,
-    T,
-    TypeBoxTypeProvider
-  >;
+export type FastifyRequestTypeBox<T extends FastifySchema> = FastifyRequest<
+  RouteGenericInterface,
+  RawServerDefault,
+  RawRequestDefaultExpression,
+  T,
+  TypeBoxTypeProvider
+>;
 
 export type FastifyReplyTypeBox<T extends FastifySchema> = FastifyReply<
   RouteGenericInterface,
@@ -39,4 +36,4 @@ export type FastifyReplyTypeBox<T extends FastifySchema> = FastifyReply<
   ContextConfigDefault,
   T,
   TypeBoxTypeProvider
->
+>;

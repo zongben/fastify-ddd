@@ -1,16 +1,14 @@
 import { type FastifyInstance } from "fastify";
-import { makeAuthRoutes } from "../modules/auth/presentation/auth.route.js";
-import { makeUserRoutes } from "../modules/user/presentation/user.route.js";
+import { userModule } from "../modules/user/user.module.js";
 
 const anonymousRoutes = (fastify: FastifyInstance) => {
-  makeAuthRoutes(fastify);
+  fastify.register(userModule);
 };
 
 const jwtAuthRoutes = (fastify: FastifyInstance) => {
   fastify.addHook("onRequest", async (req) => {
     await req.jwtVerify();
   });
-  makeUserRoutes(fastify);
 };
 
 export const registerApiRoutes = (fastify: FastifyInstance) => {
