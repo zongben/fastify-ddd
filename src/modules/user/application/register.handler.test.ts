@@ -1,10 +1,10 @@
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { matchResult } from "../../../shared/result.js";
 import { ERROR_CODES } from "./error.code.js";
-import { IUserRepository } from "../../user/ports/user.port.js";
 import { User } from "../../user/domain/user.domain.js";
 import { makeRegisterHandler, RegisterCommand } from "./register.handler.js";
 import { ICryptService } from "../../../services/crypt.service.js";
+import { IUserRepository } from "../infra/user.repository.js";
 
 let mockUserRepository: IUserRepository;
 let mockCryptService: ICryptService;
