@@ -11,7 +11,7 @@
       "ES2022"
     ],
     "types": [
-      "node",
+      "node"
     ],
     "sourceMap": false,
     "declaration": false,
