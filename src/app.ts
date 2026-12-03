@@ -16,7 +16,7 @@ import { globalDeps } from "./bootstrap/container.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export const startServer = async () => {
+export const buildApp = async () => {
   const fastify = Fastify({
     logger: true,
   }).withTypeProvider<TypeBoxTypeProvider>();
@@ -107,8 +107,13 @@ export const startServer = async () => {
     } satisfies Err);
   });
 
-  fastify.listen({ port: 3000 }, (_, addr) => {
-    fastify.log.info(`server listening on ${addr}`);
-    fastify.log.info(`swagger-ui on ${addr}/docs`);
-  });
+  return fastify;
+};
+
+export const startServer = async () => {
+  const app = await buildApp();
+  const address = await app.listen({ port: 3000 });
+
+  app.log.info(`server listening on ${address}`);
+  app.log.info(`swagger-ui on ${address}/docs`);
 };
