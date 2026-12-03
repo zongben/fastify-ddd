@@ -6,12 +6,12 @@ import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
-import { registerApiRoutes } from "./controller/routes.js";
-import { replyHttpPlugin } from "./shared/reply.extend.js";
-import { Env } from "./infra/env.js";
-import { Err } from "./contract/responses.js";
+import { registerApiRoutes } from "./bootstrap/routes.js";
+import { replyHttpPlugin } from "./shared/reply.plugin.js";
+import { Env } from "./config/env.js";
+import { Err } from "./shared/responses.js";
 import { fastifyAwilixPlugin } from "@fastify/awilix";
-import { initContainer } from "./controller/container.js";
+import { initContainer } from "./bootstrap/container.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

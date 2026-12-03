@@ -1,0 +1,55 @@
+import { FastifySchema } from "fastify";
+import { Static, TSchema, Type } from "@fastify/type-provider-typebox";
+import { FastifyReplyTypeBox } from "./types.js";
+
+export const makeOkSchema = <T extends TSchema>(data: T) => {
+  return Type.Object({
+    data,
+  });
+};
+
+export const makeErrSchema = (codes: any[]) => {
+  return Type.Object({
+    code: Type.Union(codes.map((err) => Type.String({ default: err }))),
+    meta: Type.Optional(Type.Unknown()),
+    message: Type.String(),
+  });
+};
+
+export type OK<T> = {
+  data: T;
+};
+
+export type Err = {
+  code: string;
+  meta?: unknown;
+  message: string;
+};
+
+export const OkResponse = <T extends FastifySchema>(
+  reply: FastifyReplyTypeBox<T>,
+  data: T["response"] extends { 200: infer U }
+    ? U extends TSchema
+      ? Static<U>["data"]
+      : never
+    : never,
+) => {
+  return reply.OK({ data });
+};
+
+export const CreatedResponse = <T extends FastifySchema>(
+  reply: FastifyReplyTypeBox<T>,
+  data: T["response"] extends { 201: infer U }
+    ? U extends TSchema
+      ? Static<U>["data"]
+      : never
+    : never,
+) => {
+  return reply.Created({ data });
+};
+
+export const NoContentResponse = <T extends FastifySchema>(
+  reply: FastifyReplyTypeBox<T>,
+) => {
+  return reply.NoContent();
+};
