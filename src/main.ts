@@ -7,7 +7,7 @@ import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
 import { fastifyAwilixPlugin } from "@fastify/awilix";
-import { Env } from "./config/env.js";
+import { Env } from "./bootstrap/env.js";
 import { replyHttpPlugin } from "./shared/reply.plugin.js";
 import { globalDeps } from "./bootstrap/container.js";
 import { Err } from "./shared/responses.js";
