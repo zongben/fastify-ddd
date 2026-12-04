@@ -8,9 +8,8 @@ import { initContainer } from "./container.js";
 import type { Env } from "./env.js";
 import { registerApiRoutes } from "./routes.js";
 import Fastify from "fastify";
-import swagger from "@fastify/swagger";
-import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
+import { swaggerPlugin } from "./swagger.js";
 
 export const makeApp = async (options: {
   env: {
@@ -25,28 +24,9 @@ export const makeApp = async (options: {
   await fastify.register(fastifyEnv, options.env);
   const env = fastify.getEnvs<Env>();
 
-  await fastify.register(swagger, {
-    openapi: {
-      info: {
-        title: "fastify-ddd",
-        description: "API documentation with Swagger",
-        version: "1.0.0",
-      },
-      servers: [
-        {
-          url: "http://localhost:3000",
-          description: "local",
-        },
-      ],
-    },
-  });
-
-  await fastify.register(swaggerUI, {
-    routePrefix: "/docs",
-    uiConfig: {
-      docExpansion: "list",
-    },
-  });
+  if (env.ENABLE_SWAGGER) {
+    await fastify.register(swaggerPlugin);
+  }
 
   await fastify.register(jwt, {
     secret: env.JWT_KEY,
