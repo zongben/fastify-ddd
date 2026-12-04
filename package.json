@@ -3,7 +3,12 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --coverage",
-    "start": "tsx watch ./src/main.ts"
+    "start": "tsx watch ./src/main.ts",
+    "db:generate": "npx drizzle-kit generate",
+    "db:migrate": "npx drizzle-kit migrate",
+    "db:push": "npx drizzle-kit push",
+    "db:pull": "npx drizzle-kit pull",
+    "db:check": "npx drizzle-kit check"
   },
   "type": "module",
   "dependencies": {
