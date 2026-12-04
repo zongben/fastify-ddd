@@ -5,9 +5,9 @@ import {
   type RegisterCommand,
 } from "../../../../src/modules/user/application/register.handler.js";
 import type { User } from "../../../../src/modules/user/domain/user.domain.js";
-import type { IUserRepository } from "../../../../src/modules/user/infra/user.repository.js";
 import type { ICryptService } from "../../../../src/services/crypt.service.js";
 import { matchResult } from "../../../../src/shared/result.js";
+import { IUserRepository } from "../../../../src/modules/user/application/ports.js";
 
 let mockUserRepository: IUserRepository;
 let mockCryptService: ICryptService;

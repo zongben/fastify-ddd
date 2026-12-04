@@ -1,9 +1,5 @@
 import bcrypt from "bcrypt";
-
-export interface ICryptService {
-  hash(plain: string): Promise<string>;
-  compare(plain: string, hash: string): Promise<boolean>;
-}
+import type { ICryptService } from "../modules/ports.js";
 
 export const makeCryptService = (): ICryptService => {
   return {

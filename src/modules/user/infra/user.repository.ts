@@ -2,11 +2,7 @@ import { User } from "../domain/user.domain.js";
 import type { DbClient } from "../../../db/client.js";
 import { users } from "../../../db/schema.js";
 import { eq } from "drizzle-orm";
-
-export interface IUserRepository {
-  createUser(user: User): Promise<User>;
-  findUser(account: string): Promise<User | null>;
-}
+import type { IUserRepository } from "../application/ports.js";
 
 export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
   const { db } = deps;

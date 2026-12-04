@@ -2,7 +2,7 @@ import { err, ok } from "../../../shared/result.js";
 import type { IJwtService } from "../../../services/jwt.service.js";
 import type { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
-import type { IUserRepository } from "../infra/user.repository.js";
+import type { IUserRepository } from "./ports.js";
 
 export interface LoginCommand {
   account: string;

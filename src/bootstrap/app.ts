@@ -48,19 +48,11 @@ export const makeApp = async (options: {
   await fastify.register(registerApiRoutes, { prefix: "/api" });
 
   fastify.setErrorHandler((err: FastifyError, _, reply) => {
+    fastify.log.error(err);
     const statusCode = err.statusCode ?? 500;
-
-    if (statusCode >= 500) {
-      fastify.log.error(err);
-      return reply.status(statusCode).send({
-        code: "INTERNAL_SERVER_ERROR",
-        message: "Internal Server Error",
-      } satisfies Err);
-    }
-
     return reply.status(statusCode).send({
-      code: err.code,
-      message: err.message,
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Internal Server Error",
     } satisfies Err);
   });
 
