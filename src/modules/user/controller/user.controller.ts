@@ -1,11 +1,11 @@
-import { OkResponse } from "../../shared/responses.js";
-import { matchResult } from "../../shared/result.js";
-import { FastifyTypeBox } from "../../shared/types.js";
-import { LoginHandler } from "./application/login.handler.js";
-import { RegisterHandler } from "./application/register.handler.js";
-import { errResponse } from "./contract/err.responses.js";
-import { LoginSchema } from "./contract/login.js";
-import { RegisterSchema } from "./contract/register.js";
+import { OkResponse } from "../../../shared/responses.js";
+import { matchResult } from "../../../shared/result.js";
+import { FastifyTypeBox } from "../../../shared/types.js";
+import { LoginHandler } from "../application/login.handler.js";
+import { RegisterHandler } from "../application/register.handler.js";
+import { errResponse } from "../contract/err.responses.js";
+import { LoginSchema } from "../contract/login.js";
+import { RegisterSchema } from "../contract/register.js";
 
 export const makeUserController = (deps: {
   registerHandler: RegisterHandler;
