@@ -29,7 +29,6 @@ export default async function setup(project: TestProject) {
   }
 
   await pool.end();
-
   project.provide("DATABASE_URL", connstr);
 
   return async () => {
