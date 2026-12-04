@@ -86,8 +86,8 @@ export const makeApp = async (options: {
 
   fastify.setNotFoundHandler((_, reply) => {
     return reply.status(404).send({
-      code: "NOT_FOUND",
-      message: "Not Found",
+      code: "URL_NOT_FOUND",
+      message: "Url Not Found",
     } satisfies Err);
   });
 
