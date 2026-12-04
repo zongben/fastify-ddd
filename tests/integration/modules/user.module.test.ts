@@ -20,7 +20,7 @@ describe("User module", () => {
   });
 
   afterAll(async () => {
-    await cleanupDb();
+    await cleanupDb(app.diContainer.resolve("db"));
     await app.close();
   });
 
