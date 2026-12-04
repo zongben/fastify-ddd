@@ -11,6 +11,7 @@ import Fastify from "fastify";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
+import { closeDbClient, type DbClient } from "../db/client.js";
 
 export const makeApp = async (options: {
   env: {
