@@ -13,6 +13,7 @@ describe("User module", () => {
         data: {
           DATABASE_URL: databaseUrl,
           JWT_KEY: "integration-test-secret",
+          NODE_ENV: "test",
         },
         schema: envSchema,
       },
