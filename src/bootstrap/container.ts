@@ -1,5 +1,5 @@
 import type { JWT } from "@fastify/jwt";
-import { makeDrizzle } from "../db/client.js";
+import { makeDbClient } from "../db/client.js";
 import { asFunction, asValue } from "awilix";
 import { makeCryptService } from "../services/crypt.service.js";
 import { makeJwtService } from "../services/jwt.service.js";
@@ -10,7 +10,7 @@ export const globalDeps =
     const { url, jwt } = deps;
 
     fastify.diContainer.register({
-      db: asValue(makeDrizzle({ url })),
+      db: asValue(makeDbClient({ url })),
     });
 
     fastify.diContainer.register({

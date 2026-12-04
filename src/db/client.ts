@@ -1,8 +1,8 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 
-export type DbClient = ReturnType<typeof makeDrizzle>;
+export type DbClient = ReturnType<typeof makeDbClient>;
 
-export const makeDrizzle = (deps: { url: string }) => {
+export const makeDbClient = (deps: { url: string }) => {
   const { url } = deps;
   return drizzle(url);
 };
