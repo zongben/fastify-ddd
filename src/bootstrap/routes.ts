@@ -12,6 +12,6 @@ const jwtAuthRoutes = async (fastify: FastifyInstance) => {
 };
 
 export const registerApiRoutes = async (fastify: FastifyInstance) => {
-  await fastify.register(anonymousRoutes, { prefix: "/public" });
+  await fastify.register(anonymousRoutes);
   await fastify.register(jwtAuthRoutes);
 };
