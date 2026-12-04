@@ -2,7 +2,7 @@ import type { TestProject } from "vitest/node";
 import { PostgreSqlContainer } from "@testcontainers/postgresql";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import type { StartedPostgreSqlContainer } from "@testcontainers/postgresql";
-import { DbClient, makeDbClient } from "../../src/db/client";
+import { makeDbClient } from "../../src/db/client";
 
 let container: StartedPostgreSqlContainer;
 
@@ -30,7 +30,7 @@ export default async function setup(project: TestProject) {
 
   await pool.end();
 
-  project.provide("db", db);
+  project.provide("DATABASE_URL", connstr);
 
   return async () => {
     await container.stop();
@@ -39,6 +39,6 @@ export default async function setup(project: TestProject) {
 
 declare module "vitest" {
   export interface ProvidedContext {
-    db: DbClient;
+    DATABASE_URL: string;
   }
 }
