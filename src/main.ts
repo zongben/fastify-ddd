@@ -1,16 +1,16 @@
-import { fileURLToPath } from "url";
-import path from "path";
-import Fastify, { FastifyError } from "fastify";
-import fastifyEnv from "@fastify/env";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
+import type { Env } from "./bootstrap/env.js";
+import type { Err } from "./shared/responses.js";
+import { fileURLToPath } from "url";
+import Fastify, { type FastifyError } from "fastify";
+import path from "path";
+import fastifyEnv from "@fastify/env";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
 import { fastifyAwilixPlugin } from "@fastify/awilix";
-import { Env } from "./bootstrap/env.js";
 import { replyHttpPlugin } from "./shared/reply.plugin.js";
 import { globalDeps } from "./bootstrap/container.js";
-import { Err } from "./shared/responses.js";
 import { registerApiRoutes } from "./bootstrap/routes.js";
 
 const __filename = fileURLToPath(import.meta.url);

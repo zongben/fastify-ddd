@@ -1,4 +1,4 @@
-import { FastifyReply } from "fastify";
+import type { FastifyReply } from "fastify";
 import { ERROR_CODES } from "../application/error.code.js";
 
 export const errResponse = (reply: FastifyReply) => ({

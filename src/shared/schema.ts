@@ -1,4 +1,4 @@
-import Type, { TSchema } from "typebox";
+import Type, { type TSchema } from "typebox";
 
 export const makeOkSchema = <T extends TSchema>(data: T) => {
   return Type.Object({

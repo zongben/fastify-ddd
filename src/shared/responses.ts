@@ -1,6 +1,6 @@
-import { FastifySchema } from "fastify";
-import { Static, TSchema } from "@fastify/type-provider-typebox";
-import { FastifyReplyTypeBox } from "./types.js";
+import type { FastifySchema } from "fastify";
+import type { Static, TSchema } from "@fastify/type-provider-typebox";
+import type { FastifyReplyTypeBox } from "./types.js";
 
 export type OK<T> = {
   data: T;

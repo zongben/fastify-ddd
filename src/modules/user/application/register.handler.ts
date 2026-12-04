@@ -1,8 +1,8 @@
 import { err, ok } from "../../../shared/result.js";
 import { uuid } from "../../../shared/utils.js";
-import { ICryptService } from "../../../services/crypt.service.js";
+import type { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
-import { IUserRepository } from "../infra/user.repository.js";
+import type { IUserRepository } from "../infra/user.repository.js";
 import { User } from "../domain/user.domain.js";
 
 export type RegisterCommand = {

@@ -1,6 +1,6 @@
 import { type FastifyInstance, type FastifyReply } from "fastify";
 import fp from "fastify-plugin";
-import { Err } from "./responses.js";
+import type { Err } from "./responses.js";
 
 declare module "fastify" {
   interface FastifyReply {
