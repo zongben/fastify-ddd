@@ -25,7 +25,7 @@ export const RegisterSchema = {
   description: "Register a new user",
   body,
   response: {
-    200: makeOkSchema(reply),
+    201: makeOkSchema(reply),
     409: makeErrSchema([ERROR_CODES.ACCOUNT_IS_USED]),
   },
 };

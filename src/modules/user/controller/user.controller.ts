@@ -1,4 +1,4 @@
-import { OkResponse } from "../../../shared/responses.js";
+import { CreatedResponse, OkResponse } from "../../../shared/responses.js";
 import { matchResult } from "../../../shared/result.js";
 import type { FastifyTypeBox } from "../../../shared/types.js";
 import type { LoginHandler } from "../application/login.handler.js";
@@ -29,7 +29,7 @@ export const makeUserController = (deps: {
         matchResult(result, {
           ok: (v) => {
             const { id, account } = v;
-            return OkResponse(reply, {
+            return CreatedResponse(reply, {
               id,
               account,
             });
