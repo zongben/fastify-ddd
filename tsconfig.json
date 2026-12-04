@@ -4,11 +4,10 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./dist",
-    "module": "node16",
-    "target": "es2022",
-    "moduleResolution": "node16",
+    "module": "nodenext",
+    "target": "es2025",
     "lib": [
-      "ES2022"
+      "ES2025"
     ],
     "types": [
       "node"
