@@ -4,10 +4,10 @@ import type { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
 import type { IUserRepository } from "../infra/user.repository.js";
 
-export type LoginCommand = {
+export interface LoginCommand {
   account: string;
   password: string;
-};
+}
 
 export const makeLoginHandler = (deps: {
   jwtService: IJwtService;
@@ -27,7 +27,7 @@ export const makeLoginHandler = (deps: {
       return err(ERROR_CODES.LOGIN_FAILED);
     }
 
-    var token = jwtService.sign({
+    const token = jwtService.sign({
       id: user.id,
       account: user.account,
     });

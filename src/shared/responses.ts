@@ -2,15 +2,15 @@ import type { FastifySchema } from "fastify";
 import type { Static, TSchema } from "@fastify/type-provider-typebox";
 import type { FastifyReplyTypeBox } from "./types.js";
 
-export type OK<T> = {
+export interface OK<T> {
   data: T;
-};
+}
 
-export type Err = {
+export interface Err {
   code: string;
   meta?: unknown;
   message: string;
-};
+}
 
 export const OkResponse = <T extends FastifySchema>(
   reply: FastifyReplyTypeBox<T>,

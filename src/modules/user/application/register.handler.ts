@@ -5,11 +5,11 @@ import { ERROR_CODES } from "./error.code.js";
 import type { IUserRepository } from "../infra/user.repository.js";
 import { User } from "../domain/user.domain.js";
 
-export type RegisterCommand = {
+export interface RegisterCommand {
   account: string;
   password: string;
   username: string;
-};
+}
 
 export const makeRegisterHandler = (deps: {
   userRepository: IUserRepository;

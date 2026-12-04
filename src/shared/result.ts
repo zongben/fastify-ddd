@@ -1,15 +1,15 @@
-export type OkResult<T> = {
+export interface OkResult<T> {
   ok: true;
   data: T;
-};
+}
 
-export type ErrorResult<E, U = unknown> = {
+export interface ErrorResult<E, U = unknown> {
   ok: false;
   error: {
     code: E;
     meta?: U;
   };
-};
+}
 
 export type OneOf<T, E> = OkResult<T> | ErrorResult<E>;
 
