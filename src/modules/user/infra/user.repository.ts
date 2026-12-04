@@ -1,4 +1,4 @@
-import { makeUser, User } from "../domain/user.domain.js";
+import { User } from "../domain/user.domain.js";
 import { DbClient } from "../../../db/client.js";
 import { users } from "../../../db/schema.js";
 import { eq } from "drizzle-orm";
@@ -30,7 +30,7 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
 
       if (!user) return null;
 
-      return makeUser({
+      return new User({
         id: user.id,
         account: user.account,
         hashedPwd: user.password,

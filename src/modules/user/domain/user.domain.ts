@@ -1,32 +1,25 @@
-export type User = {
-  id: string;
-  account: string;
-  hashedPwd: string;
-  username: string;
-};
+export class User {
+  readonly id: string;
+  readonly account: string;
+  readonly hashedPwd: string;
+  readonly username: string;
 
-export const makeUser = (props: {
-  id: string;
-  account: string;
-  hashedPwd: string;
-  username: string;
-}): User => {
-  const user = {
-    ...props,
-  };
-  return user;
-};
+  constructor(props: {
+    id: string;
+    account: string;
+    hashedPwd: string;
+    username: string;
+  }) {
+    this.id = props.id;
+    this.account = props.account;
+    this.hashedPwd = props.hashedPwd;
+    this.username = props.username;
+  }
 
-export const makeUserEntity = (user: User) => {
-  return {
-    value: () => user,
-    changeUserName: (username: string) => {
-      return makeUserEntity(
-        makeUser({
-          ...user,
-          username,
-        }),
-      );
-    },
-  };
-};
+  changeUserName(username: string): User {
+    return new User({
+      ...this,
+      username,
+    });
+  }
+}

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi, assert } from "vitest";
 import { matchResult } from "../../../shared/result.js";
 import { ERROR_CODES } from "./error.code.js";
-import { User, makeUser } from "../../user/domain/user.domain.js";
+import { User } from "../../user/domain/user.domain.js";
 import { makeLoginHandler, LoginCommand } from "./login.handler.js";
 import { IJwtService } from "../../../services/jwt.service.js";
 import { ICryptService } from "../../../services/crypt.service.js";
@@ -64,7 +64,7 @@ describe("LoginHandler", () => {
   });
 
   test("Success", async () => {
-    const mockUser = makeUser({
+    const mockUser = new User({
       id: "",
       account: "",
       hashedPwd: "",

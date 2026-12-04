@@ -1,9 +1,9 @@
-import { makeUser } from "../../user/domain/user.domain.js";
 import { err, ok } from "../../../shared/result.js";
 import { uuid } from "../../../shared/utils.js";
 import { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
 import { IUserRepository } from "../infra/user.repository.js";
+import { User } from "../domain/user.domain.js";
 
 export type RegisterCommand = {
   account: string;
@@ -24,14 +24,14 @@ export const makeRegisterHandler = (deps: {
       return err(ERROR_CODES.ACCOUNT_IS_USED);
     }
 
-    const user = makeUser({
+    const user = new User({
       id: uuid(),
       account: command.account,
       hashedPwd: await cryptService.hash(command.password),
       username: command.username,
     });
-    await userRepository.createUser(user);
 
+    await userRepository.createUser(user);
     return ok(user);
   };
 };
