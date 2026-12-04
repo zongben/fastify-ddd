@@ -16,19 +16,18 @@ export default async function setup(project: TestProject) {
   const connstr = container.getConnectionUri();
 
   const db = makeDbClient({ url: connstr });
-  const pool = db.$client;
 
   try {
-    await migrate(db, {
+    await migrate(db.client, {
       migrationsFolder: "./migrations",
     });
   } catch (error) {
-    await pool.end();
+    await db.close();
     await container.stop();
     throw error;
   }
 
-  await pool.end();
+  await db.close();
   project.provide("DATABASE_URL", connstr);
 
   return async () => {

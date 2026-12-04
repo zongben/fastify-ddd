@@ -1,21 +1,23 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 
-export type DbClient = ReturnType<typeof makeDbClient>;
+export type DbClient = ReturnType<typeof makeDbClient>["client"];
 
 export const makeDbClient = (deps: { url: string }) => {
   const { url } = deps;
-  return drizzle(url);
-};
+  const db = drizzle(url);
 
-export const closeDbClient = async (db: DbClient) => {
-  await db.$client.end();
-};
-
-export const connectDbClient = async (db: DbClient) => {
-  const client = await db.$client.connect();
-  try {
-    await client.query("SELECT 1");
-  } finally {
-    client.release();
-  }
+  return {
+    client: db,
+    close: async () => {
+      await db.$client.end();
+    },
+    connect: async () => {
+      const client = await db.$client.connect();
+      try {
+        await client.query("SELECT 1");
+      } finally {
+        client.release();
+      }
+    },
+  };
 };

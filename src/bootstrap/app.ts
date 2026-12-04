@@ -4,14 +4,13 @@ import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type { FastifyError } from "fastify";
 import { replyHttpPlugin } from "../shared/reply.plugin.js";
 import type { Err } from "../shared/responses.js";
-import { globalDeps } from "./container.js";
+import { initContainer } from "./container.js";
 import type { Env } from "./env.js";
 import { registerApiRoutes } from "./routes.js";
 import Fastify from "fastify";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import jwt from "@fastify/jwt";
-import { closeDbClient, type DbClient } from "../db/client.js";
 
 export const makeApp = async (options: {
   env: {
@@ -60,7 +59,7 @@ export const makeApp = async (options: {
   await fastify.register(replyHttpPlugin);
 
   await fastify.register(
-    globalDeps({
+    initContainer({
       url: env.DATABASE_URL,
       jwt: fastify.jwt,
     }),
