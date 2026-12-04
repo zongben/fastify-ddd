@@ -36,7 +36,7 @@ describe("User module", () => {
       },
     });
 
-    expect(response.statusCode).toBe(200);
+    expect(response.statusCode).toBe(201);
     expect(response.json()).toMatchObject({
       data: {
         account: "register-account",
