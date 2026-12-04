@@ -5,10 +5,9 @@ import {
   type LoginCommand,
 } from "../../../../src/modules/user/application/login.handler.js";
 import { User } from "../../../../src/modules/user/domain/user.domain.js";
-import type { IJwtService } from "../../../../src/services/jwt.service.js";
 import { matchResult } from "../../../../src/shared/result.js";
-import { ICryptService } from "../../../../src/services/crypt.service.js";
 import { IUserRepository } from "../../../../src/modules/user/application/ports.js";
+import { IJwtService, ICryptService } from "../../../../src/modules/ports.js";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;

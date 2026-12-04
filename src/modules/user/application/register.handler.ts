@@ -1,9 +1,9 @@
 import { err, ok } from "../../../shared/result.js";
 import { uuid } from "../../../shared/utils.js";
-import type { ICryptService } from "../../../services/crypt.service.js";
 import { ERROR_CODES } from "./error.code.js";
 import { User } from "../domain/user.domain.js";
 import type { IUserRepository } from "./ports.js";
+import type { ICryptService } from "../../ports.js";
 
 export interface RegisterCommand {
   account: string;

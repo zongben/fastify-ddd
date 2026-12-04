@@ -1,6 +1,5 @@
 import { err, ok } from "../../../shared/result.js";
-import type { IJwtService } from "../../../services/jwt.service.js";
-import type { ICryptService } from "../../../services/crypt.service.js";
+import type { IJwtService, ICryptService } from "../../ports.js";
 import { ERROR_CODES } from "./error.code.js";
 import type { IUserRepository } from "./ports.js";
 
