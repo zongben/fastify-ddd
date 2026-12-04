@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { uuid } from "../../../shared/utils.js";
-import { User } from "./user.domain.js";
+import { User } from "../../../../src/modules/user/domain/user.domain.js";
+import { uuid } from "../../../../src/shared/utils.js";
 
 describe("User domain", () => {
   test("ChangeUserName", async () => {

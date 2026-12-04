@@ -1,11 +1,14 @@
 import { beforeEach, describe, expect, test, vi, assert } from "vitest";
-import { matchResult } from "../../../shared/result.js";
-import { ERROR_CODES } from "./error.code.js";
-import { User } from "../../user/domain/user.domain.js";
-import { makeLoginHandler, LoginCommand } from "./login.handler.js";
-import { IJwtService } from "../../../services/jwt.service.js";
-import { ICryptService } from "../../../services/crypt.service.js";
-import { IUserRepository } from "../infra/user.repository.js";
+import { ERROR_CODES } from "../../../../src/modules/user/application/error.code.js";
+import {
+  makeLoginHandler,
+  type LoginCommand,
+} from "../../../../src/modules/user/application/login.handler.js";
+import { User } from "../../../../src/modules/user/domain/user.domain.js";
+import type { IUserRepository } from "../../../../src/modules/user/infra/user.repository.js";
+import type { IJwtService } from "../../../../src/services/jwt.service.js";
+import { matchResult } from "../../../../src/shared/result.js";
+import { ICryptService } from "../../../../src/services/crypt.service.js";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;
