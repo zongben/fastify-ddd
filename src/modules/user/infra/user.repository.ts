@@ -22,11 +22,11 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
       return user;
     },
     findUser: async (account) => {
-      const user = await db
+      const [user] = await db
         .select()
         .from(users)
         .where(eq(users.account, account))
-        .get();
+        .limit(1);
 
       if (!user) return null;
 
