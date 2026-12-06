@@ -1,12 +1,22 @@
-import type { JWT } from "@fastify/jwt";
+import jwt from "@fastify/jwt";
 import type { IJwtService } from "../modules/ports.js";
+import type { FastifyInstance } from "fastify";
 
-export const makeJwtService = (deps: { jwt: JWT }): IJwtService => {
-  const { jwt } = deps;
+export const makeJwtService = (fastify: FastifyInstance) => {
+  return (deps: { secret: string }): IJwtService => {
+    const { secret } = deps;
 
-  return {
-    sign: (payload: object) => {
-      return jwt.sign(payload);
-    },
+    fastify.register(jwt, {
+      secret,
+      sign: {
+        expiresIn: "30d",
+      },
+    });
+
+    return {
+      sign: (payload: object) => {
+        return fastify.jwt.sign(payload);
+      },
+    };
   };
 };

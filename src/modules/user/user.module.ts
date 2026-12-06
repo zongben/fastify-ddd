@@ -6,16 +6,16 @@ import type { FastifyInstance } from "fastify";
 import { makeUserController } from "./controller/user.controller.js";
 
 export const userModule = async (fastify: FastifyInstance) => {
-  fastify.diContainer.register({
+  const c = fastify.diContainer.createScope().register({
     userRepository: asFunction(makeUserRepository).singleton(),
-    loginHandler: asFunction(makeLoginHandler).singleton(),
-    registerHandler: asFunction(makeRegisterHandler).singleton(),
+    loginHandler: asFunction(makeLoginHandler),
+    registerHandler: asFunction(makeRegisterHandler),
   });
 
   await fastify.register(
     makeUserController({
-      registerHandler: fastify.diContainer.resolve("registerHandler"),
-      loginHandler: fastify.diContainer.resolve("loginHandler"),
+      registerHandler: c.resolve("registerHandler"),
+      loginHandler: c.resolve("loginHandler"),
     }),
     { prefix: "/user" },
   );

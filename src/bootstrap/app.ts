@@ -4,7 +4,6 @@ import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type { FastifyError } from "fastify";
 import { replyHttpPlugin } from "../shared/reply.plugin.js";
 import type { Err } from "../shared/responses.js";
-import { initContainer } from "./container.js";
 import type { Env } from "./env.js";
 import { registerApiRoutes } from "./routes.js";
 import Fastify from "fastify";
@@ -30,10 +29,7 @@ export const makeApp = async (options: {
 
   await fastify.register(fastifyAwilixPlugin);
   await fastify.register(replyHttpPlugin);
-
   await fastify.register(modules(env));
-
-  await fastify.register(initContainer());
 
   await fastify.register(registerApiRoutes, { prefix: "/api" });
 
