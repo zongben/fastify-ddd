@@ -24,7 +24,7 @@ export const makeApp = async (options: {
   await fastify.register(fastifyEnv, options.env);
   const env = fastify.getEnvs<Env>();
 
-  if (env.ENABLE_SWAGGER) {
+  if (env.SWAGGER_ENABLED) {
     await fastify.register(swaggerPlugin);
   }
 
@@ -59,7 +59,7 @@ export const makeApp = async (options: {
   fastify.setNotFoundHandler((_, reply) => {
     return reply.status(404).send({
       code: "URL_NOT_FOUND",
-      message: "Url Not Found",
+      message: "URL Not Found",
     } satisfies Err);
   });
 

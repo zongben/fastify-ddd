@@ -5,7 +5,7 @@ export interface Env {
   DATABASE_URL: string;
   JWT_KEY: string;
   NODE_ENV: "development" | "production" | "test";
-  ENABLE_SWAGGER: boolean;
+  SWAGGER_ENABLED: boolean;
 }
 
 export const envSchema: NonNullable<FastifyEnvOptions["schema"]> = {
@@ -22,7 +22,7 @@ export const envSchema: NonNullable<FastifyEnvOptions["schema"]> = {
       type: "string",
       enum: ["development", "production", "test"],
     },
-    ENABLE_SWAGGER: {
+    SWAGGER_ENABLED: {
       type: "boolean",
       default: false,
     },
