@@ -8,8 +8,8 @@ import { initContainer } from "./container.js";
 import type { Env } from "./env.js";
 import { registerApiRoutes } from "./routes.js";
 import Fastify from "fastify";
-import jwt from "@fastify/jwt";
 import { swaggerPlugin } from "./swagger.js";
+import { modules } from "./modules.js";
 
 export const makeApp = async (options: {
   env: {
@@ -28,22 +28,12 @@ export const makeApp = async (options: {
     await fastify.register(swaggerPlugin);
   }
 
-  await fastify.register(jwt, {
-    secret: env.JWT_KEY,
-    sign: {
-      expiresIn: "30d",
-    },
-  });
-
   await fastify.register(fastifyAwilixPlugin);
   await fastify.register(replyHttpPlugin);
 
-  await fastify.register(
-    initContainer({
-      url: env.DATABASE_URL,
-      jwt: fastify.jwt,
-    }),
-  );
+  await fastify.register(modules(env));
+
+  await fastify.register(initContainer());
 
   await fastify.register(registerApiRoutes, { prefix: "/api" });
 

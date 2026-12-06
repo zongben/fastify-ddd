@@ -1,5 +1,5 @@
 import { User } from "../domain/user.domain.js";
-import type { DbClient } from "../../../db/client.js";
+import type { DbClient } from "../../drizzle/client.js";
 import { users } from "../../../db/schema.js";
 import { eq } from "drizzle-orm";
 import type { IUserRepository } from "../application/ports.js";

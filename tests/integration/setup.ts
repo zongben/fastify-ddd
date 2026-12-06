@@ -2,7 +2,7 @@ import type { TestProject } from "vitest/node";
 import { PostgreSqlContainer } from "@testcontainers/postgresql";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import type { StartedPostgreSqlContainer } from "@testcontainers/postgresql";
-import { makeDbClient } from "../../src/db/client";
+import { makeDbClient } from "../../src/modules/drizzle/client.ts";
 
 let container: StartedPostgreSqlContainer;
 
