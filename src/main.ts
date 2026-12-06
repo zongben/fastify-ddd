@@ -1,17 +1,8 @@
-import dotenv from "dotenv";
+import "dotenv/config";
 import { makeApp } from "./bootstrap/app.js";
 import { envSchema } from "./bootstrap/env.js";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 try {
-  dotenv.config({
-    path: path.join(__dirname, ".env"),
-  });
-
   const env = process.env;
   const port = parseInt(env.PORT ?? "3000", 10);
 

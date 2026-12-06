@@ -1,9 +1,5 @@
-import * as dotenv from "dotenv";
+import "dotenv/config";
 import { defineConfig } from "drizzle-kit";
-
-dotenv.config({
-  path: "./src/.env",
-});
 
 export default defineConfig({
   out: "./migrations",
