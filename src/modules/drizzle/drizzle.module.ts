@@ -2,16 +2,20 @@ import type { FastifyInstance } from "fastify";
 import { makeDbClient } from "./client.js";
 import { asValue } from "awilix";
 
-export const drizzleModule =
-  (deps: { url: string }) => async (fastify: FastifyInstance) => {
-    const db = makeDbClient(deps);
+export const drizzleModule = async (
+  fastify: FastifyInstance,
+  options: {
+    url: string;
+  },
+) => {
+  const db = makeDbClient({ url: options.url });
 
-    fastify.addHook("onClose", async () => {
-      await db.close();
-    });
-    await db.connect();
+  fastify.addHook("onClose", async () => {
+    await db.close();
+  });
+  await db.connect();
 
-    fastify.diContainer.register({
-      db: asValue(db.client),
-    });
-  };
+  fastify.diContainer.register({
+    db: asValue(db.client),
+  });
+};
