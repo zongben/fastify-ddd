@@ -1,5 +1,5 @@
 import type { JWT } from "@fastify/jwt";
-import type { IJwtService } from "../modules/ports.js";
+import type { IJwtService } from "../ports.js";
 
 export const makeJwtService = (deps: { jwt: JWT }): IJwtService => {
   const { jwt } = deps;

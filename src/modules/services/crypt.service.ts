@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import type { ICryptService } from "../modules/ports.js";
+import type { ICryptService } from "../ports.js";
 
 export const makeCryptService = (): ICryptService => {
   return {

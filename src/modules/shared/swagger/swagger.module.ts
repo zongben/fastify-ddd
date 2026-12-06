@@ -2,7 +2,7 @@ import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import type { FastifyInstance } from "fastify";
 
-export const swaggerPlugin = async (fastify: FastifyInstance) => {
+export const swaggerModule = async (fastify: FastifyInstance) => {
   await fastify.register(swagger, {
     openapi: {
       info: {

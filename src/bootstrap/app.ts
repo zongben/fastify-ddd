@@ -7,7 +7,6 @@ import type { Err } from "../shared/responses.js";
 import type { Env } from "./env.js";
 import { registerApiRoutes } from "./routes.js";
 import Fastify from "fastify";
-import { swaggerPlugin } from "./swagger.js";
 import { modules } from "./modules.js";
 
 export const makeApp = async (options: {
@@ -23,12 +22,9 @@ export const makeApp = async (options: {
   await fastify.register(fastifyEnv, options.env);
   const env = fastify.getEnvs<Env>();
 
-  if (env.SWAGGER_ENABLED) {
-    await fastify.register(swaggerPlugin);
-  }
-
-  await fastify.register(fastifyAwilixPlugin);
   await fastify.register(replyHttpPlugin);
+  await fastify.register(fastifyAwilixPlugin);
+
   await fastify.register(modules(env));
 
   await fastify.register(registerApiRoutes, { prefix: "/api" });
