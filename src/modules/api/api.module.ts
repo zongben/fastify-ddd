@@ -16,7 +16,7 @@ const apiRoutes =
 
 export const apiModule = async (fastify: FastifyInstance) => {
   fastify.addHook("onRequest", async (req, reply) => {
-    if (req.routeOptions.config.auth == "anonymous") {
+    if (req.routeOptions.config?.auth === "anonymous") {
       return;
     }
 
