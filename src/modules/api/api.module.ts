@@ -7,12 +7,7 @@ declare module "fastify" {
   }
 }
 
-const apiRoutes =
-  (modules: FastifyPluginAsync[]) => async (fastify: FastifyInstance) => {
-    for (const module of modules) {
-      await fastify.register(module, { prefix: "/api" });
-    }
-  };
+const modules: FastifyPluginAsync[] = [userModule];
 
 export const apiModule = async (fastify: FastifyInstance) => {
   fastify.addHook("onRequest", async (req, reply) => {
@@ -30,5 +25,12 @@ export const apiModule = async (fastify: FastifyInstance) => {
     }
   });
 
-  await fastify.register(apiRoutes([userModule]));
+  await fastify.register(
+    async (api) => {
+      for (const module of modules) {
+        await api.register(module);
+      }
+    },
+    { prefix: "/api" },
+  );
 };
