@@ -10,18 +10,14 @@ export const modules = (env: Env) => async (fastify: FastifyInstance) => {
   if (env.SWAGGER_ENABLED) {
     await fastify.register(swaggerModule);
   }
-
   await fastify.register(drizzleModule, {
     url: env.DATABASE_URL,
   });
-
   await fastify.register(jwtModule, {
     namespace: "jwt",
     secret: env.JWT_KEY,
     expiresIn: "1h",
   });
-
   await fastify.register(serviceModule);
-
   await fastify.register(apiModule);
 };

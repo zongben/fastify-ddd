@@ -46,6 +46,5 @@ export const makeApp = async (options: {
   });
 
   await fastify.register(modules(env));
-
   return fastify;
 };
