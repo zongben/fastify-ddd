@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyPluginAsync } from "fastify";
-import { userModule } from "./user/user.module.ts";
+import { userModule } from "./user/user.module.js";
 
 declare module "fastify" {
   interface FastifyContextConfig {

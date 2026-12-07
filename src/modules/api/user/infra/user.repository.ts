@@ -1,7 +1,7 @@
 import { User } from "../domain/user.domain.js";
 import { eq } from "drizzle-orm";
 import type { IUserRepository } from "../application/ports.js";
-import { users } from "../../../../db/schema.ts";
+import { users } from "../../../../db/schema.js";
 import type { DbClient } from "../../../drizzle/client.ts";
 
 export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {

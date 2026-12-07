@@ -1,5 +1,5 @@
-import { CreatedResponse, OkResponse } from "../../../../shared/responses.ts";
-import { matchResult } from "../../../../shared/result.ts";
+import { CreatedResponse, OkResponse } from "../../../../shared/responses.js";
+import { matchResult } from "../../../../shared/result.js";
 import type { FastifyTypeBox } from "../../../../shared/types.ts";
 import type { LoginHandler } from "../application/login.handler.js";
 import type { RegisterHandler } from "../application/register.handler.js";

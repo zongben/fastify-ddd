@@ -4,7 +4,7 @@ import type { Env } from "./env.js";
 import { jwtModule } from "../modules/jwt/jwt.module.js";
 import { serviceModule } from "../modules/services/service.module.js";
 import { swaggerModule } from "../modules/swagger/swagger.module.js";
-import { apiModule } from "../modules/api/api.module.ts";
+import { apiModule } from "../modules/api/api.module.js";
 
 export const modules = (env: Env) => async (fastify: FastifyInstance) => {
   if (env.SWAGGER_ENABLED) {
