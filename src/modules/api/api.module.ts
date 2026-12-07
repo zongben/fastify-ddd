@@ -1,8 +1,4 @@
-import type {
-  FastifyError,
-  FastifyInstance,
-  FastifyPluginAsync,
-} from "fastify";
+import type { FastifyInstance, FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.ts";
 
 declare module "fastify" {
