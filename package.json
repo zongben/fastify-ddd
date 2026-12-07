@@ -2,7 +2,7 @@
   "name": "fastify-ddd",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "vitest run --coverage --project unit",
+    "test": "vitest run --project unit",
     "test:ig": "vitest run --project integration",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
