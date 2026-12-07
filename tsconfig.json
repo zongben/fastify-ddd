@@ -2,8 +2,6 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "$schema": "https://json.schemastore.org/tsconfig.json",
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
     "module": "nodenext",
     "target": "es2025",
     "lib": [
@@ -15,6 +13,8 @@
     "sourceMap": false,
     "declaration": false,
     "declarationMap": false,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "noUnusedLocals": true,
@@ -32,10 +32,13 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "drizzle.config.ts",
+    "vitest.config.ts"
   ],
   "exclude": [
     "node_modules",
-    "tests"
+    "dist"
   ]
 }

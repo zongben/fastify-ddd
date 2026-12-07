@@ -6,8 +6,8 @@ import {
 } from "../../../../src/modules/user/application/register.handler.js";
 import type { User } from "../../../../src/modules/user/domain/user.domain.js";
 import { matchResult } from "../../../../src/shared/result.js";
-import { IUserRepository } from "../../../../src/modules/user/application/ports.js";
-import { ICryptService } from "../../../../src/modules/ports.js";
+import type { ICryptService } from "../../../../src/modules/ports.ts";
+import type { IUserRepository } from "../../../../src/modules/user/application/ports.ts";
 
 let mockUserRepository: IUserRepository;
 let mockCryptService: ICryptService;

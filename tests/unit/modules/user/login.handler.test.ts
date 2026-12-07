@@ -6,8 +6,11 @@ import {
 } from "../../../../src/modules/user/application/login.handler.js";
 import { User } from "../../../../src/modules/user/domain/user.domain.js";
 import { matchResult } from "../../../../src/shared/result.js";
-import { IUserRepository } from "../../../../src/modules/user/application/ports.js";
-import { IJwtService, ICryptService } from "../../../../src/modules/ports.js";
+import type {
+  IJwtService,
+  ICryptService,
+} from "../../../../src/modules/ports.ts";
+import type { IUserRepository } from "../../../../src/modules/user/application/ports.ts";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;
