@@ -2,14 +2,25 @@ import type { FastifySchema } from "fastify";
 import type { Static, TSchema } from "@fastify/type-provider-typebox";
 import type { FastifyReplyTypeBox } from "./types.js";
 
-export interface OK<T> {
+export interface Res {
+  success: boolean;
+  status: number;
+}
+
+export interface OkRes<T> extends Res {
+  success: true;
   data: T;
 }
 
 export interface Err {
   code: string;
-  meta?: unknown;
   message: string;
+  meta?: unknown;
+}
+
+export interface ErrRes extends Res {
+  success: false;
+  err: Err;
 }
 
 export const OkResponse = <T extends FastifySchema>(
@@ -20,7 +31,7 @@ export const OkResponse = <T extends FastifySchema>(
       : never
     : never,
 ) => {
-  return reply.OK({ data });
+  return reply.OK(data);
 };
 
 export const CreatedResponse = <T extends FastifySchema>(
@@ -31,7 +42,7 @@ export const CreatedResponse = <T extends FastifySchema>(
       : never
     : never,
 ) => {
-  return reply.Created({ data });
+  return reply.Created(data);
 };
 
 export const NoContentResponse = <T extends FastifySchema>(

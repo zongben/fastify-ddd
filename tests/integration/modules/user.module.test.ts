@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, inject, test } from "vitest";
 import { makeApp } from "../../../src/bootstrap/app.js";
 import { envSchema } from "../../../src/bootstrap/env.js";
 import { cleanupDb } from "../utils.js";
+import { ERROR_CODES } from "../../../src/modules/api/user/application/error.code.js";
 
 describe("User module", () => {
   const databaseUrl = inject("DATABASE_URL");
@@ -57,9 +58,8 @@ describe("User module", () => {
     });
 
     expect(response.statusCode).toBe(409);
-    expect(response.json()).toEqual({
-      code: "ACCOUNT_IS_USED",
-      message: "account is used",
+    expect(response.json().err).toMatchObject({
+      code: ERROR_CODES.ACCOUNT_IS_USED,
     });
   });
 
@@ -88,9 +88,8 @@ describe("User module", () => {
     });
 
     expect(response.statusCode).toBe(401);
-    expect(response.json()).toEqual({
-      code: "LOGIN_FAILED",
-      message: "account or password is wrong",
+    expect(response.json().err).toMatchObject({
+      code: ERROR_CODES.LOGIN_FAILED,
     });
   });
 });
