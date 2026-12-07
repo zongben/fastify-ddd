@@ -14,9 +14,7 @@ declare module "fastify" {
     Conflict(err: Err): FastifyReply;
     Gone(err: Err): FastifyReply;
     Locked(err: Err): FastifyReply;
-  }
-  interface FastifyContextConfig {
-    auth?: "jwt" | "anonymous";
+    InternalServerError(err: Err): FastifyReply;
   }
 }
 
@@ -63,4 +61,11 @@ export const replyHttpPlugin = fp((instance: FastifyInstance) => {
   instance.decorateReply("Locked", function (this: FastifyReply, err: Err) {
     return this.status(423).send(err);
   });
+
+  instance.decorateReply(
+    "InternalServerError",
+    function (this: FastifyReply, err: Err) {
+      return this.status(500).send(err);
+    },
+  );
 });

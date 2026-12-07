@@ -3,7 +3,6 @@ import fastifyEnv, { type FastifyEnvOptions } from "@fastify/env";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import type { FastifyError } from "fastify";
 import { replyHttpPlugin } from "../shared/reply.plugin.js";
-import type { Err } from "../shared/responses.js";
 import type { Env } from "./env.js";
 import Fastify from "fastify";
 import { modules } from "./modules.js";
@@ -28,18 +27,18 @@ export const makeApp = async (options: {
 
   fastify.setErrorHandler((err: FastifyError, _, reply) => {
     fastify.log.error(err);
-    const statusCode = err.statusCode ?? 500;
-    return reply.status(statusCode).send({
+
+    return reply.InternalServerError({
       code: "INTERNAL_SERVER_ERROR",
       message: "Internal Server Error",
-    } satisfies Err);
+    });
   });
 
   fastify.setNotFoundHandler((_, reply) => {
-    return reply.status(404).send({
+    return reply.NotFound({
       code: "URL_NOT_FOUND",
       message: "URL Not Found",
-    } satisfies Err);
+    });
   });
 
   return fastify;

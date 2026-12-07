@@ -1,6 +1,12 @@
 import type { FastifyInstance, FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.ts";
 
+declare module "fastify" {
+  interface FastifyContextConfig {
+    auth?: "jwt" | "anonymous";
+  }
+}
+
 const apiRoutes =
   (modules: FastifyPluginAsync[]) => async (fastify: FastifyInstance) => {
     for (const module of modules) {
