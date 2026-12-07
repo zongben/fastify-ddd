@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { User } from "../../../../src/modules/user/domain/user.domain.js";
+import { User } from "../../../../src/modules/api/user/domain/user.domain.ts";
 import { uuid } from "../../../../src/shared/utils.js";
 
 describe("User domain", () => {

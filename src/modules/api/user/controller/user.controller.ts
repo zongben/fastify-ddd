@@ -1,6 +1,6 @@
-import { CreatedResponse, OkResponse } from "../../../shared/responses.js";
-import { matchResult } from "../../../shared/result.js";
-import type { FastifyTypeBox } from "../../../shared/types.js";
+import { CreatedResponse, OkResponse } from "../../../../shared/responses.ts";
+import { matchResult } from "../../../../shared/result.ts";
+import type { FastifyTypeBox } from "../../../../shared/types.ts";
 import type { LoginHandler } from "../application/login.handler.js";
 import type { RegisterHandler } from "../application/register.handler.js";
 import { errResponse } from "../contract/err.responses.js";
@@ -16,7 +16,12 @@ export const makeUserController = (deps: {
   return async (fastify: FastifyTypeBox) => {
     fastify.post(
       "/register",
-      { schema: RegisterSchema },
+      {
+        schema: RegisterSchema,
+        config: {
+          auth: "anonymous",
+        },
+      },
       async (req, reply) => {
         const { account, password, username } = req.body;
 
@@ -38,21 +43,30 @@ export const makeUserController = (deps: {
         });
       },
     );
-    fastify.post("/login", { schema: LoginSchema }, async (req, reply) => {
-      const { account, password } = req.body;
-
-      const result = await loginHandler({
-        account,
-        password,
-      });
-      matchResult(result, {
-        ok: (v) => {
-          return OkResponse(reply, {
-            token: v.token,
-          });
+    fastify.post(
+      "/login",
+      {
+        schema: LoginSchema,
+        config: {
+          auth: "anonymous",
         },
-        err: errResponse(reply),
-      });
-    });
+      },
+      async (req, reply) => {
+        const { account, password } = req.body;
+
+        const result = await loginHandler({
+          account,
+          password,
+        });
+        matchResult(result, {
+          ok: (v) => {
+            return OkResponse(reply, {
+              token: v.token,
+            });
+          },
+          err: errResponse(reply),
+        });
+      },
+    );
   };
 };

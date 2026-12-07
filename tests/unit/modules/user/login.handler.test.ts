@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, test, vi, assert } from "vitest";
-import { ERROR_CODES } from "../../../../src/modules/user/application/error.code.js";
+import { ERROR_CODES } from "../../../../src/modules/api/user/application/error.code.ts";
 import {
   makeLoginHandler,
   type LoginCommand,
-} from "../../../../src/modules/user/application/login.handler.js";
-import { User } from "../../../../src/modules/user/domain/user.domain.js";
+} from "../../../../src/modules/api/user/application/login.handler.ts";
+import { User } from "../../../../src/modules/api/user/domain/user.domain.ts";
 import { matchResult } from "../../../../src/shared/result.js";
 import type {
   IJwtService,
   ICryptService,
-} from "../../../../src/modules/ports.ts";
-import type { IUserRepository } from "../../../../src/modules/user/application/ports.ts";
+} from "../../../../src/modules/api/ports.ts";
+import type { IUserRepository } from "../../../../src/modules/api/user/application/ports.ts";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;

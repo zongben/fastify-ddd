@@ -1,13 +1,13 @@
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
-import { ERROR_CODES } from "../../../../src/modules/user/application/error.code.js";
+import { ERROR_CODES } from "../../../../src/modules/api/user/application/error.code.ts";
 import {
   makeRegisterHandler,
   type RegisterCommand,
-} from "../../../../src/modules/user/application/register.handler.js";
-import type { User } from "../../../../src/modules/user/domain/user.domain.js";
+} from "../../../../src/modules/api/user/application/register.handler.ts";
+import type { User } from "../../../../src/modules/api/user/domain/user.domain.ts";
 import { matchResult } from "../../../../src/shared/result.js";
-import type { ICryptService } from "../../../../src/modules/ports.ts";
-import type { IUserRepository } from "../../../../src/modules/user/application/ports.ts";
+import type { ICryptService } from "../../../../src/modules/api/ports.ts";
+import type { IUserRepository } from "../../../../src/modules/api/user/application/ports.ts";
 
 let mockUserRepository: IUserRepository;
 let mockCryptService: ICryptService;
