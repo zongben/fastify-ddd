@@ -4,8 +4,8 @@ import type { FastifyTypeBox } from "../../../../shared/types.ts";
 import type { LoginHandler } from "../application/login.handler.js";
 import type { RegisterHandler } from "../application/register.handler.js";
 import { errResponse } from "../contract/err.responses.js";
-import { LoginSchema } from "../contract/login.js";
-import { RegisterSchema } from "../contract/register.js";
+import { LoginSchema } from "../contract/login.schema.js";
+import { RegisterSchema } from "../contract/register.schema.js";
 
 export const makeUserController = (deps: {
   registerHandler: RegisterHandler;
