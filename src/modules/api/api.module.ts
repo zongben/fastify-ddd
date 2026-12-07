@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.ts";
 
-const registerApiRoutes =
+const apiRoutes =
   (modules: FastifyPluginAsync[]) => async (fastify: FastifyInstance) => {
     for (const module of modules) {
       await fastify.register(module, { prefix: "/api" });
@@ -24,5 +24,5 @@ export const apiModule = async (fastify: FastifyInstance) => {
     }
   });
 
-  await fastify.register(registerApiRoutes([userModule]));
+  await fastify.register(apiRoutes([userModule]));
 };
