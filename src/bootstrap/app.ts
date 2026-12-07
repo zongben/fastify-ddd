@@ -23,11 +23,15 @@ export const makeApp = async (options: {
   await fastify.register(replyHttpPlugin);
   await fastify.register(fastifyAwilixPlugin);
 
-  await fastify.register(modules(env));
+  fastify.setErrorHandler((err: FastifyError, req, reply) => {
+    if (err.validation) {
+      return reply.BadRequest({
+        code: "VALIDATION_ERROR",
+        message: err.message,
+      });
+    }
 
-  fastify.setErrorHandler((err: FastifyError, _, reply) => {
-    fastify.log.error(err);
-
+    req.log.error(err);
     return reply.InternalServerError({
       code: "INTERNAL_SERVER_ERROR",
       message: "Internal Server Error",
@@ -40,6 +44,8 @@ export const makeApp = async (options: {
       message: "URL Not Found",
     });
   });
+
+  await fastify.register(modules(env));
 
   return fastify;
 };
