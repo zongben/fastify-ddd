@@ -16,7 +16,7 @@ export const modules = (env: Env) => async (fastify: FastifyInstance) => {
   });
 
   await fastify.register(jwtModule, {
-    name: "jwt",
+    namespace: "jwt",
     secret: env.JWT_KEY,
     expiresIn: "1h",
   });
