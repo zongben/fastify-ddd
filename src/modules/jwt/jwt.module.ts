@@ -2,7 +2,7 @@ import fp from "fastify-plugin";
 import jwt, { type FastifyJwtNamespace } from "@fastify/jwt";
 import { asValue } from "awilix";
 
-type JwtNamespace = "jwt" | "test";
+type JwtNamespace = "jwt";
 
 declare module "fastify" {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
