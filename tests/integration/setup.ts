@@ -1,13 +1,10 @@
 import type { TestProject } from "vitest/node";
 import { PostgreSqlContainer } from "@testcontainers/postgresql";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
-import type { StartedPostgreSqlContainer } from "@testcontainers/postgresql";
 import { makeDbClient } from "../../src/modules/drizzle/client.js";
 
-let container: StartedPostgreSqlContainer;
-
 export default async function setup(project: TestProject) {
-  container = await new PostgreSqlContainer("postgres:18-alpine")
+  const container = await new PostgreSqlContainer("postgres:18-alpine")
     .withDatabase("app_test")
     .withUsername("test")
     .withPassword("test")
