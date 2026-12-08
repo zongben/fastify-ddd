@@ -18,8 +18,6 @@ export const makeApp = async (options: {
   }).withTypeProvider<TypeBoxTypeProvider>();
 
   await fastify.register(fastifyEnv, options.env);
-  const env = fastify.getEnvs<Env>();
-
   await fastify.register(replyHttpPlugin);
   await fastify.register(fastifyAwilixPlugin);
 
@@ -45,6 +43,6 @@ export const makeApp = async (options: {
     });
   });
 
-  await fastify.register(modules(env));
+  await fastify.register(modules(fastify.getEnvs()));
   return fastify;
 };
