@@ -1,10 +1,14 @@
 import { drizzle } from "drizzle-orm/node-postgres";
+import * as schema from "../../db/schema.js";
+import { defineRelations } from "drizzle-orm";
 
 export type DbClient = ReturnType<typeof makeDbClient>["client"];
 
 export const makeDbClient = (deps: { url: string }) => {
   const { url } = deps;
-  const db = drizzle(url);
+  const db = drizzle(url, {
+    relations: defineRelations(schema),
+  });
 
   return {
     client: db,
