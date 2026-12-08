@@ -1,7 +1,6 @@
 import { err, ok } from "../../../../shared/result.js";
-import type { IJwtService, ICryptService } from "../../ports.js";
 import { ERROR_CODES } from "./error.code.js";
-import type { IUserRepository } from "./ports.js";
+import type { ICryptService, IJwtService, IUserRepository } from "./ports.js";
 
 export interface LoginCommand {
   account: string;

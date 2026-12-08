@@ -1,7 +1,6 @@
 import { ERROR_CODES } from "./error.code.js";
 import { User } from "../domain/user.domain.js";
-import type { IUserRepository } from "./ports.js";
-import type { ICryptService } from "../../ports.js";
+import type { ICryptService, IUserRepository } from "./ports.js";
 import { err, ok } from "../../../../shared/result.js";
 import { uuid } from "../../../../shared/utils.js";
 
