@@ -14,13 +14,8 @@ export const userModule = async (fastify: FastifyInstance) => {
     registerHandler: asFunction(makeRegisterHandler),
     cryptService: asFunction(makeCryptService),
     jwtService: asFunction(makeJwtService),
+    userController: asFunction(makeUserController),
   });
 
-  await fastify.register(
-    makeUserController({
-      registerHandler: c.resolve("registerHandler"),
-      loginHandler: c.resolve("loginHandler"),
-    }),
-    { prefix: "/user" },
-  );
+  await fastify.register(c.resolve("userController"), { prefix: "/user" });
 };
