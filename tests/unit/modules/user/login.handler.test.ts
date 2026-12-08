@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, test, vi, assert } from "vitest";
 import { matchResult } from "../../../../src/shared/result.js";
 import type {
-  IJwtService,
   ICryptService,
-} from "../../../../src/modules/api/ports.ts";
-import type { IUserRepository } from "../../../../src/modules/api/user/application/ports.ts";
+  IJwtService,
+  IUserRepository,
+} from "../../../../src/modules/api/user/application/ports.ts";
 import { ERROR_CODES } from "../../../../src/modules/api/user/application/error.code.js";
 import {
   makeLoginHandler,

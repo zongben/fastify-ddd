@@ -1,8 +1,10 @@
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import type { User } from "../../../../src/modules/api/user/domain/user.domain.ts";
 import { matchResult } from "../../../../src/shared/result.js";
-import type { ICryptService } from "../../../../src/modules/api/ports.ts";
-import type { IUserRepository } from "../../../../src/modules/api/user/application/ports.ts";
+import type {
+  ICryptService,
+  IUserRepository,
+} from "../../../../src/modules/api/user/application/ports.ts";
 import { ERROR_CODES } from "../../../../src/modules/api/user/application/error.code.js";
 import {
   makeRegisterHandler,

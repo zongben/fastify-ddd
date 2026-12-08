@@ -1,6 +1,5 @@
 import type { FastifyInstance, FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.js";
-import { serviceModule } from "./services/service.module.js";
 
 declare module "fastify" {
   interface FastifyContextConfig {
@@ -11,8 +10,6 @@ declare module "fastify" {
 const modules: FastifyPluginAsync[] = [userModule];
 
 export const apiModule = async (fastify: FastifyInstance) => {
-  await fastify.register(serviceModule);
-
   fastify.addHook("onRequest", async (req, reply) => {
     if (req.routeOptions.config?.auth === "anonymous") {
       return;
