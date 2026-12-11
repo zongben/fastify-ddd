@@ -1,9 +1,9 @@
 import type { FastifyInstance } from "fastify";
-import { drizzleModule } from "../modules/drizzle/drizzle.module.js";
-import type { Env } from "./env.js";
-import { jwtModule } from "../modules/jwt/jwt.module.js";
-import { swaggerModule } from "../modules/swagger/swagger.module.js";
-import { apiModule } from "../modules/api/api.module.js";
+import { drizzleModule } from "./drizzle/drizzle.module.js";
+import type { Env } from "../bootstrap/env.js";
+import { jwtModule } from "./jwt/jwt.module.js";
+import { swaggerModule } from "./swagger/swagger.module.js";
+import { apiModule } from "./api/api.module.js";
 
 export const modules = (env: Env) => async (fastify: FastifyInstance) => {
   if (env.SWAGGER_ENABLED) {

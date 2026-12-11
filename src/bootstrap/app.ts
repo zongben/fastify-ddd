@@ -5,7 +5,7 @@ import type { FastifyError } from "fastify";
 import { replyHttpPlugin } from "../shared/reply.plugin.js";
 import type { Env } from "./env.js";
 import Fastify from "fastify";
-import { modules } from "./modules.js";
+import { modules } from "../modules/modules.js";
 
 export const makeApp = async (options: {
   env: {
