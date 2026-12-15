@@ -1,9 +1,7 @@
-import path from "node:path";
 import { fileStorage } from "../../../db/schema.js";
 import { uuid } from "../../../shared/utils.js";
 import type { DbClient } from "../../drizzle/client.js";
-import { Readable } from "node:stream";
-import fs from "node:fs";
+import { Readable } from "stream";
 import { eq } from "drizzle-orm";
 import type { IStorageService } from "./storage.service.js";
 
@@ -25,53 +23,50 @@ export interface IFileService {
   read(id: string): Promise<Readable | null>;
 }
 
-export const makeFileService =
-  (rootDir: string) =>
-  async (deps: {
-    db: DbClient;
-    storageService: IStorageService;
-  }): Promise<IFileService> => {
-    const { db, storageService } = deps;
+export const makeFileService = (deps: {
+  db: DbClient;
+  storageService: IStorageService;
+}): IFileService => {
+  const { db, storageService } = deps;
 
-    await fs.promises.mkdir(rootDir, { recursive: true });
+  return {
+    save: async (opts) => {
+      const { filename, stream } = opts;
+      const id = uuid();
+      const key = id;
+      const contentType = opts.contentType ?? "application/octet-stream";
+      let size: number;
 
-    return {
-      save: async (opts) => {
-        const id = uuid();
-        const filePath = path.join(rootDir, id);
-        const contentType = opts.contentType ?? "application/octet-stream";
-        let size: number;
-
-        try {
-          size = await storageService.save(opts.stream, filePath);
-          await db.insert(fileStorage).values({
-            id,
-            filename: opts.filename,
-            path: filePath,
-            size,
-            contentType,
-          });
-        } catch (err) {
-          await storageService.delete(filePath);
-          throw err;
-        }
-
-        return {
+      try {
+        size = await storageService.save(stream, key);
+        await db.insert(fileStorage).values({
           id,
-          filename: opts.filename,
+          filename,
+          key,
           size,
           contentType,
-        };
-      },
-      read: async (id) => {
-        const [file] = await db
-          .select({ path: fileStorage.path })
-          .from(fileStorage)
-          .where(eq(fileStorage.id, id))
-          .limit(1);
+        });
+      } catch (err) {
+        await storageService.delete(key);
+        throw err;
+      }
 
-        if (!file) return null;
-        return storageService.read(file.path);
-      },
-    };
+      return {
+        id,
+        filename,
+        size,
+        contentType,
+      };
+    },
+    read: async (id) => {
+      const [file] = await db
+        .select({ key: fileStorage.key })
+        .from(fileStorage)
+        .where(eq(fileStorage.id, id))
+        .limit(1);
+
+      if (!file) return null;
+      return storageService.read(file.key);
+    },
   };
+};

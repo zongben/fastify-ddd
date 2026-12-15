@@ -7,10 +7,10 @@ export const users = pgTable("users", (t) => ({
   username: t.varchar().notNull(),
 }));
 
-export const fileStorage = pgTable("file_strorage", (t) => ({
+export const fileStorage = pgTable("file_storage", (t) => ({
   id: t.varchar().primaryKey(),
   filename: t.varchar().notNull(),
-  path: t.varchar().notNull(),
+  key: t.varchar().notNull(),
   size: t.integer().notNull(),
   contentType: t.varchar().notNull(),
 }));

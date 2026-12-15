@@ -1,6 +1,6 @@
 import { type FastifyInstance, type FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.js";
-import { asFunction } from "awilix";
+import { asFunction, asValue } from "awilix";
 import { makeFileService } from "./services/file.service.js";
 import { makeLocalStorageService } from "./services/storage.service.js";
 
@@ -34,7 +34,12 @@ export const apiModule = async (
   });
 
   fastify.diContainer.register({
-    fileService: asFunction(makeFileService(rootDir)).singleton(),
+    fileService: asValue(
+      makeFileService({
+        db: fastify.diContainer.resolve("db"),
+        storageService: makeLocalStorageService({ rootDir }),
+      }),
+    ),
     storageService: asFunction(makeLocalStorageService).singleton(),
   });
 
