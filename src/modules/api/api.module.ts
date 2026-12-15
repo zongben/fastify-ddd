@@ -2,6 +2,7 @@ import { type FastifyInstance, type FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.js";
 import { asFunction } from "awilix";
 import { makeFileService } from "./services/file.service.js";
+import { makeLocalStorageService } from "./services/storage.service.js";
 
 declare module "fastify" {
   interface FastifyContextConfig {
@@ -34,6 +35,7 @@ export const apiModule = async (
 
   fastify.diContainer.register({
     fileService: asFunction(makeFileService(rootDir)).singleton(),
+    storageService: asFunction(makeLocalStorageService).singleton(),
   });
 
   await fastify.register(
