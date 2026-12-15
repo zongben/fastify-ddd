@@ -1,8 +1,5 @@
 import { type FastifyInstance, type FastifyPluginAsync } from "fastify";
 import { userModule } from "./user/user.module.js";
-import { asFunction, asValue } from "awilix";
-import { makeFileService } from "./services/file.service.js";
-import { makeLocalStorageService } from "./services/storage.service.js";
 
 declare module "fastify" {
   interface FastifyContextConfig {
@@ -12,12 +9,7 @@ declare module "fastify" {
 
 const modules: FastifyPluginAsync[] = [userModule];
 
-export const apiModule = async (
-  fastify: FastifyInstance,
-  options: { rootDir: string },
-) => {
-  const { rootDir } = options;
-
+export const apiModule = async (fastify: FastifyInstance) => {
   fastify.addHook("onRequest", async (req, reply) => {
     if (req.routeOptions.config?.auth === "anonymous") {
       return;
@@ -31,16 +23,6 @@ export const apiModule = async (
         message: err instanceof Error ? err.message : "Unauthorized",
       });
     }
-  });
-
-  fastify.diContainer.register({
-    fileService: asValue(
-      makeFileService({
-        db: fastify.diContainer.resolve("db"),
-        storageService: makeLocalStorageService({ rootDir }),
-      }),
-    ),
-    storageService: asFunction(makeLocalStorageService).singleton(),
   });
 
   await fastify.register(

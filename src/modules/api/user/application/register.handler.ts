@@ -1,8 +1,8 @@
 import { ERROR_CODES } from "./error.code.js";
-import { User } from "../domain/user.domain.js";
 import type { ICryptService, IUserRepository } from "./ports.js";
 import { err, ok } from "../../../../shared/result.js";
 import { uuid } from "../../../../shared/utils.js";
+import { makeUserEntity } from "../domain/user.domain.js";
 
 export interface RegisterCommand {
   account: string;
@@ -23,10 +23,10 @@ export const makeRegisterHandler = (deps: {
       return err(ERROR_CODES.ACCOUNT_IS_USED);
     }
 
-    const user = new User({
+    const user = makeUserEntity({
       id: uuid(),
       account: command.account,
-      hashedPwd: await cryptService.hash(command.password),
+      password: await cryptService.hash(command.password),
       username: command.username,
     });
 

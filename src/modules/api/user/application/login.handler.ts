@@ -17,10 +17,10 @@ export const makeLoginHandler = (deps: {
   return async (command: LoginCommand) => {
     const { account, password } = command;
 
-    const user = await userRepository.findUser(account);
+    const user = (await userRepository.findUser(account))?.value();
     if (
       user == null ||
-      !(await cryptService.compare(password, user.hashedPwd))
+      !(await cryptService.compare(password, user.password))
     ) {
       return err(ERROR_CODES.LOGIN_FAILED);
     }

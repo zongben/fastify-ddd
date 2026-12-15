@@ -11,7 +11,7 @@ export interface Env {
 
 export const envSchema: NonNullable<FastifyEnvOptions["schema"]> = {
   type: "object",
-  required: ["DATABASE_URL", "JWT_KEY", "NODE_ENV", "FILE_STORAGE_ROOT_DIR"],
+  required: ["DATABASE_URL", "JWT_KEY", "NODE_ENV"],
   properties: {
     DATABASE_URL: {
       type: "string",
@@ -26,9 +26,6 @@ export const envSchema: NonNullable<FastifyEnvOptions["schema"]> = {
     SWAGGER_ENABLED: {
       type: "boolean",
       default: false,
-    },
-    FILE_STORAGE_ROOT_DIR: {
-      type: "string",
     },
   },
 };

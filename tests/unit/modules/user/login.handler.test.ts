@@ -10,7 +10,10 @@ import {
   makeLoginHandler,
   type LoginCommand,
 } from "../../../../src/modules/api/user/application/login.handler.js";
-import { User } from "../../../../src/modules/api/user/domain/user.domain.js";
+import {
+  makeUserEntity,
+  type User,
+} from "../../../../src/modules/api/user/domain/user.domain.js";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;
@@ -46,7 +49,14 @@ describe("LoginHandler", () => {
   });
 
   test("When password is wrong", async () => {
-    mockUserRepository.findUser = vi.fn().mockResolvedValue({} as User);
+    mockUserRepository.findUser = vi.fn().mockResolvedValue(
+      makeUserEntity({
+        id: "",
+        account: "",
+        password: "",
+        username: "",
+      }),
+    );
     mockCryptService.compare = vi.fn().mockResolvedValue(false);
 
     const handler = makeLoginHandler({
@@ -69,10 +79,10 @@ describe("LoginHandler", () => {
   });
 
   test("Success", async () => {
-    const mockUser = new User({
+    const mockUser = makeUserEntity({
       id: "",
       account: "",
-      hashedPwd: "",
+      password: "",
       username: "",
     });
     mockUserRepository.findUser = vi.fn().mockResolvedValue(mockUser);

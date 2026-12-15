@@ -5,6 +5,8 @@ export const users = pgTable("users", (t) => ({
   account: t.varchar().notNull().unique(),
   password: t.varchar().notNull(),
   username: t.varchar().notNull(),
+  createdAt: t.timestamp({ withTimezone: true }).notNull(),
+  updatedAt: t.timestamp({ withTimezone: true }).notNull(),
 }));
 
 export const fileStorage = pgTable("file_storage", (t) => ({
@@ -13,4 +15,6 @@ export const fileStorage = pgTable("file_storage", (t) => ({
   key: t.varchar().notNull(),
   size: t.integer().notNull(),
   contentType: t.varchar().notNull(),
+  createdAt: t.timestamp({ withTimezone: true }).notNull(),
+  updatedAt: t.timestamp({ withTimezone: true }).notNull(),
 }));

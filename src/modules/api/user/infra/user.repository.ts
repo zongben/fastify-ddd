@@ -1,19 +1,23 @@
-import { User } from "../domain/user.domain.js";
 import { eq } from "drizzle-orm";
 import type { IUserRepository } from "../application/ports.js";
 import { users } from "../../../../db/schema.js";
 import type { DbClient } from "../../../drizzle/client.ts";
+import { makeUserEntity, type User } from "../domain/user.domain.js";
 
 export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
   const { db } = deps;
 
   return {
     createUser: async (user: User) => {
+      const entity = user.value();
+
       await db.insert(users).values({
-        id: user.id,
-        account: user.account,
-        password: user.hashedPwd,
-        username: user.username,
+        id: entity.id,
+        account: entity.account,
+        password: entity.password,
+        username: entity.username,
+        createdAt: new Date(entity.createdAt),
+        updatedAt: new Date(entity.updatedAt),
       });
       return user;
     },
@@ -26,11 +30,13 @@ export const makeUserRepository = (deps: { db: DbClient }): IUserRepository => {
 
       if (!user) return null;
 
-      return new User({
+      return makeUserEntity({
         id: user.id,
         account: user.account,
-        hashedPwd: user.password,
+        password: user.password,
         username: user.username,
+        createdAt: user.createdAt.toISOString(),
+        updatedAt: user.updatedAt.toISOString(),
       });
     },
   };

@@ -17,7 +17,5 @@ export const modules = (env: Env) => async (fastify: FastifyInstance) => {
     secret: env.JWT_KEY,
     expiresIn: "1h",
   });
-  await fastify.register(apiModule, {
-    rootDir: env.FILE_STORAGE_ROOT_DIR,
-  });
+  await fastify.register(apiModule);
 };
