@@ -31,7 +31,7 @@ export const makeRegisterHandler = (deps: {
     });
 
     await userRepository.createUser(user);
-    return ok(user);
+    return ok(user.value());
   };
 };
 
