@@ -1,5 +1,5 @@
 import { fileStorage } from "../../../db/schema.js";
-import { uuid } from "../../../shared/utils.js";
+import { utcNow, uuid } from "../../../shared/utils.js";
 import type { DbClient } from "../../drizzle/client.js";
 import { Readable } from "stream";
 import { eq } from "drizzle-orm";
@@ -36,6 +36,7 @@ export const makeFileService = (deps: {
       const key = id;
       const contentType = opts.contentType ?? "application/octet-stream";
       let size: number;
+      const now = utcNow();
 
       try {
         size = await storageService.save(stream, key);
@@ -45,6 +46,8 @@ export const makeFileService = (deps: {
           key,
           size,
           contentType,
+          createdAt: new Date(now),
+          updatedAt: new Date(now),
         });
       } catch (err) {
         await storageService.delete(key);
