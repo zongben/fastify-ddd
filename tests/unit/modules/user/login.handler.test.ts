@@ -10,10 +10,7 @@ import {
   makeLoginHandler,
   type LoginCommand,
 } from "../../../../src/modules/api/user/application/login.handler.js";
-import {
-  makeUserEntity,
-  type User,
-} from "../../../../src/modules/api/user/domain/user.domain.js";
+import { makeUserEntity } from "../../../../src/modules/api/user/domain/user.domain.js";
 
 let mockUserRepository: IUserRepository;
 let mockJwtokenService: IJwtService;
