@@ -1,14 +1,15 @@
-import { primaryKey, snakeCase } from "drizzle-orm/pg-core";
+import { primaryKey, snakeCase, timestamp } from "drizzle-orm/pg-core";
 
 const table = snakeCase.schema("public").table;
+const date = timestamp({ withTimezone: true });
 
 export const users = table("users", (t) => ({
   id: t.varchar().primaryKey(),
   account: t.varchar().notNull().unique(),
   password: t.varchar().notNull(),
   username: t.varchar().notNull(),
-  createdAt: t.timestamp({ withTimezone: true }).notNull(),
-  updatedAt: t.timestamp({ withTimezone: true }).notNull(),
+  createdAt: date.notNull(),
+  updatedAt: date.notNull(),
 }));
 
 export const fileStorage = table("file_storage", (t) => ({
@@ -17,22 +18,27 @@ export const fileStorage = table("file_storage", (t) => ({
   key: t.varchar().notNull(),
   size: t.integer().notNull(),
   contentType: t.varchar().notNull(),
-  isCommitted: t.boolean().notNull(),
-  isDeleted: t.boolean().notNull(),
-  createdAt: t.timestamp({ withTimezone: true }).notNull(),
-  updatedAt: t.timestamp({ withTimezone: true }).notNull(),
+  createdAt: date.notNull(),
 }));
 
 export const editors = table("editors", (t) => ({
   id: t.varchar().primaryKey(),
   content: t.text(),
+  createdAt: date.notNull(),
+  updatedAt: date.notNull(),
 }));
 
 export const editorFiles = table(
   "editor_files",
   (t) => ({
-    editorId: t.varchar().notNull(),
-    fileId: t.varchar().notNull(),
+    editorId: t
+      .varchar()
+      .notNull()
+      .references(() => editors.id, { onDelete: "cascade" }),
+    fileId: t
+      .varchar()
+      .notNull()
+      .references(() => fileStorage.id, { onDelete: "restrict" }),
   }),
   (t) => [
     primaryKey({
