@@ -4,6 +4,7 @@ import type { DbClient } from "../../drizzle/client.js";
 import { Readable } from "stream";
 import { eq } from "drizzle-orm";
 import type { IStorageService } from "./storage.service.js";
+import type { FastifyBaseLogger } from "fastify";
 
 export interface FileInfo {
   id: string;
@@ -26,9 +27,10 @@ export interface IFileService {
 
 export const makeFileService = (deps: {
   db: DbClient;
+  log: FastifyBaseLogger;
   storageService: IStorageService;
 }): IFileService => {
-  const { db, storageService } = deps;
+  const { db, storageService, log } = deps;
 
   const findFileById = async (id: string) => {
     const [file] = await db
@@ -59,7 +61,14 @@ export const makeFileService = (deps: {
           createdAt: new Date(now),
         });
       } catch (err) {
-        await storageService.delete(key);
+        try {
+          await storageService.delete(key);
+        } catch (deleteErr) {
+          log.error(
+            { err: deleteErr, key },
+            "Failed to delete file from storage after DB insert failure",
+          );
+        }
         throw err;
       }
 
@@ -80,8 +89,18 @@ export const makeFileService = (deps: {
       const file = await findFileById(id);
       if (!file) return;
 
-      await storageService.delete(file.key);
       await db.delete(fileStorage).where(eq(fileStorage.id, id));
+      try {
+        await storageService.delete(file.key);
+      } catch (err) {
+        log.error(
+          {
+            err,
+            key: file.key,
+          },
+          "Failed to delete file from storage after DB delete",
+        );
+      }
     },
   };
 };

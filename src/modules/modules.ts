@@ -4,8 +4,12 @@ import type { Env } from "../bootstrap/env.js";
 import { jwtModule } from "./jwt/jwt.module.js";
 import { swaggerModule } from "./swagger/swagger.module.js";
 import { apiModule } from "./api/api.module.js";
+import { asValue } from "awilix";
 
 export const modules = (env: Env) => async (fastify: FastifyInstance) => {
+  fastify.diContainer.register({
+    log: asValue(fastify.log),
+  });
   if (env.SWAGGER_ENABLED) {
     await fastify.register(swaggerModule);
   }
